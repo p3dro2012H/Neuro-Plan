@@ -14,7 +14,7 @@ Repositório: https://github.com/p3dro2012H/Neuro-Plan
 2. Envie esta implementação e o `package-lock.json` da raiz ao repositório; exclua `.env` e `.local-db`.
 3. Crie um Blueprint a partir do repositório: a raiz contém `render.yaml`. Confirme o serviço **Free**, sem serviços pagos.
 4. Configure `DATABASE_URL` com a URL Neon e `APP_ORIGIN` com a URL HTTPS exata do Render, sem barra final (ex.: `https://neuro-plan-xxxx.onrender.com`). Após conhecer a URL gerada, ajuste a variável e faça novo deploy.
-5. Build: `npm ci && npm run build`. Início: `npm start`; `AUTO_MIGRATE=true` aplica migrações antes de atender.
+5. Build: `npm ci --include=dev && npm run build`. Início: `npm start`; `AUTO_MIGRATE=true` aplica migrações antes de atender. O `--include=dev` instala as ferramentas necessárias para compilar (esbuild, Vite e TypeScript), mesmo com `NODE_ENV=production`.
 6. Confirme `/health` e o fluxo completo em duas contas. Verifique cookie HttpOnly, Secure e SameSite=Lax.
 
 Express entrega interface e API na mesma origem HTTPS; não precisa de outro serviço para React. Credenciais do banco nunca vão para o navegador.
